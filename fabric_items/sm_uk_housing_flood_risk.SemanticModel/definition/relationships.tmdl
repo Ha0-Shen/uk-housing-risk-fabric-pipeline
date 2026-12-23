@@ -1,0 +1,16 @@
+relationship c5b58925-0b73-8646-5613-fddcda87f05b
+	fromColumn: fact_property_transactions.date_key
+	toColumn: dim_date.date_key
+
+relationship a5f7173b-87d6-a1a9-bad7-aceb4fe1f9ff
+	fromColumn: fact_property_transactions.property_key
+	toColumn: dim_property.property_key
+
+relationship 9c6b506f-d880-9ce4-7424-6872756079bc
+	fromColumn: fact_property_transactions.location_key
+	toColumn: dim_location.location_key
+
+relationship a15d399f-a19f-bd26-b475-4fb0f8b96eb0
+	fromColumn: fact_property_transactions.county
+	toColumn: gold_regional_flood_risk.county
+

@@ -1,0 +1,57 @@
+table dim_location
+	lineageTag: a0e27802-202b-47d8-9b4c-cbe890db6663
+	sourceLineageTag: [dbo].[dim_location]
+
+	column location_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ec3b8ff0-612f-4ad8-b2c1-b0a42ca24683
+		sourceLineageTag: location_key
+		summarizeBy: none
+		sourceColumn: location_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column county
+		dataType: string
+		lineageTag: 778f4e7d-0277-4f48-83cd-580346faf001
+		sourceLineageTag: county
+		summarizeBy: none
+		sourceColumn: county
+
+		annotation SummarizationSetBy = Automatic
+
+	column district
+		dataType: string
+		lineageTag: 0357b760-ade2-4e92-87cd-2eddd64cb4bc
+		sourceLineageTag: district
+		summarizeBy: none
+		sourceColumn: district
+
+		annotation SummarizationSetBy = Automatic
+
+	column town_city
+		dataType: string
+		lineageTag: a6ba9186-d3ed-4319-9ac8-efea5b8e2c27
+		sourceLineageTag: town_city
+		summarizeBy: none
+		sourceColumn: town_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column postcode_outcode
+		dataType: string
+		lineageTag: 85a0d9cd-c472-463e-8ef3-45f306221ed6
+		sourceLineageTag: postcode_outcode
+		summarizeBy: none
+		sourceColumn: postcode_outcode
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_location = entity
+		mode: directLake
+		source
+			entityName: dim_location
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_uk_housing'
+

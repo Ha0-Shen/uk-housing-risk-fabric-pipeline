@@ -1,0 +1,81 @@
+table gold_regional_flood_risk
+	lineageTag: f5ea8dba-34ae-4ac3-b172-404a4a865237
+	sourceLineageTag: [dbo].[gold_regional_flood_risk]
+
+	column county
+		dataType: string
+		lineageTag: 24ceef59-0787-404c-819d-ce7d1c321d35
+		sourceLineageTag: county
+		summarizeBy: none
+		sourceColumn: county
+
+		annotation SummarizationSetBy = Automatic
+
+	column flood_area_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 9ccfd20c-79f2-4375-8321-14a92e4d36a9
+		sourceLineageTag: flood_area_count
+		summarizeBy: none
+		sourceColumn: flood_area_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column distinct_rivers_seas
+		dataType: int64
+		formatString: 0
+		lineageTag: d33102cd-1ba7-43ae-824c-176547b643a0
+		sourceLineageTag: distinct_rivers_seas
+		summarizeBy: none
+		sourceColumn: distinct_rivers_seas
+
+		annotation SummarizationSetBy = Automatic
+
+	column ea_coverage_status
+		dataType: string
+		lineageTag: 9c070116-1c6a-4841-a406-6c86a3716b7e
+		sourceLineageTag: ea_coverage_status
+		summarizeBy: none
+		sourceColumn: ea_coverage_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column flood_risk_tier
+		dataType: string
+		lineageTag: 9fd65794-8db6-4495-9fc2-21fecf3c545d
+		sourceLineageTag: flood_risk_tier
+		summarizeBy: none
+		sourceColumn: flood_risk_tier
+		sortByColumn: flood_risk_tier_order
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column flood_risk_tier_order
+		dataType: int64
+		formatString: 0
+		lineageTag: 26b2860a-eef3-47c1-ab3f-49253521e08a
+		sourceLineageTag: flood_risk_tier_order
+		summarizeBy: none
+		sourceColumn: flood_risk_tier_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column _modeled_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: ae84c6ca-dfc6-4e31-903b-2da62add3531
+		sourceLineageTag: _modeled_at
+		summarizeBy: none
+		sourceColumn: _modeled_at
+
+		annotation SummarizationSetBy = Automatic
+
+	partition gold_regional_flood_risk = entity
+		mode: directLake
+		source
+			entityName: gold_regional_flood_risk
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_uk_housing'
+

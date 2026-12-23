@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "0e57b67fa54156ba290b",
+  "position": {
+    "x": 971,
+    "y": 0,
+    "z": 1,
+    "height": 1080,
+    "width": 949,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_regional_flood_risk"
+                    }
+                  },
+                  "Property": "county"
+                }
+              },
+              "queryRef": "gold_regional_flood_risk.county",
+              "nativeQueryRef": "county"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_regional_flood_risk"
+                    }
+                  },
+                  "Property": "flood_risk_tier"
+                }
+              },
+              "queryRef": "gold_regional_flood_risk.flood_risk_tier",
+              "nativeQueryRef": "flood_risk_tier"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_regional_flood_risk"
+                    }
+                  },
+                  "Property": "flood_area_count"
+                }
+              },
+              "queryRef": "gold_regional_flood_risk.flood_area_count",
+              "nativeQueryRef": "flood_area_count"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "Total Transactions"
+                }
+              },
+              "queryRef": "fact_property_transactions.Total Transactions",
+              "nativeQueryRef": "Total Transactions"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "Median Price"
+                }
+              },
+              "queryRef": "fact_property_transactions.Median Price",
+              "nativeQueryRef": "Median Price"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "YoY Price Change %"
+                }
+              },
+              "queryRef": "fact_property_transactions.YoY Price Change %",
+              "nativeQueryRef": "YoY Price Change %"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "Risk Tier Price vs England Median %"
+                }
+              },
+              "queryRef": "fact_property_transactions.Risk Tier Price vs England Median %",
+              "nativeQueryRef": "Risk Tier Price vs England Median %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fact_property_transactions"
+                  }
+                },
+                "Property": "Total Transactions"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

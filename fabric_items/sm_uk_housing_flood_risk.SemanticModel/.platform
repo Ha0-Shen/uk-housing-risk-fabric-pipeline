@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "sm_uk_housing_flood_risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "16e6fca9-1995-8d36-4ec9-94ac57fc55e2"
+  }
+}

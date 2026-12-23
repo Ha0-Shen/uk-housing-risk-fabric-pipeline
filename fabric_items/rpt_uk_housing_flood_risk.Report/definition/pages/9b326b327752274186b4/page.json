@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "9b326b327752274186b4",
+  "displayName": "Regional Deep-Dive",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920
+}

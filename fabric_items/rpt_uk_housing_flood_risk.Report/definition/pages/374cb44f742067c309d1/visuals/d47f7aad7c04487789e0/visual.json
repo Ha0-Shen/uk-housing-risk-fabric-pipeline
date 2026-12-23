@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "d47f7aad7c04487789e0",
+  "position": {
+    "x": 960.39624525664067,
+    "y": 261.77751148392252,
+    "z": 7000,
+    "height": 212.69422808068703,
+    "width": 495.74116237267828,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "YoY Price Change %"
+                }
+              },
+              "queryRef": "fact_property_transactions.YoY Price Change %",
+              "nativeQueryRef": "YoY Price Change %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

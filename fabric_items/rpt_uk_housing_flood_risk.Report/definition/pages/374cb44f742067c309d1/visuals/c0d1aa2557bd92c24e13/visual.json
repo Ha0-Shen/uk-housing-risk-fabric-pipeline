@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "c0d1aa2557bd92c24e13",
+  "position": {
+    "x": 1456.1374076293191,
+    "y": 261.77751148392252,
+    "z": 5000,
+    "height": 212.69422808068703,
+    "width": 464.65508288396245,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_property_transactions"
+                    }
+                  },
+                  "Property": "High Flood Risk Volume Share %"
+                }
+              },
+              "queryRef": "fact_property_transactions.High Flood Risk Volume Share %",
+              "nativeQueryRef": "High Flood Risk Volume Share %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

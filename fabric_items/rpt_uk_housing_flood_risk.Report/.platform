@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "rpt_uk_housing_flood_risk"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "fd3f80bd-e50a-9299-45cd-f095affc0c72"
+  }
+}

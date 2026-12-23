@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.17.0/schema.json",
+  "name": "bee26bf3a31558ce00a5",
+  "position": {
+    "x": 1405.418014779309,
+    "y": 1.6361094467745156,
+    "z": 3000,
+    "height": 212.69422808068703,
+    "width": 515.37447573397242,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "gold_regional_flood_risk"
+                    }
+                  },
+                  "Property": "ea_coverage_status"
+                }
+              },
+              "queryRef": "gold_regional_flood_risk.ea_coverage_status",
+              "nativeQueryRef": "ea_coverage_status",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Dropdown'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,66 @@
+table dim_property
+	lineageTag: ac65216d-ef1a-4171-95bc-00ebbc64bb24
+	sourceLineageTag: [dbo].[dim_property]
+
+	column property_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 2fcf2199-3cd2-4040-a1c8-6bf14971a12a
+		sourceLineageTag: property_key
+		summarizeBy: none
+		sourceColumn: property_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_type
+		dataType: string
+		lineageTag: 901887f4-c4ba-4b0f-ac59-cf78fd037b53
+		sourceLineageTag: property_type
+		summarizeBy: none
+		sourceColumn: property_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column old_new
+		dataType: string
+		lineageTag: 97b3ed40-7181-4e9c-9b99-5bb2ab3502a7
+		sourceLineageTag: old_new
+		summarizeBy: none
+		sourceColumn: old_new
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration
+		dataType: string
+		lineageTag: a1e7a9c8-2ea4-433b-8ecb-ab71d4981587
+		sourceLineageTag: duration
+		summarizeBy: none
+		sourceColumn: duration
+
+		annotation SummarizationSetBy = Automatic
+
+	column ppd_category_type
+		dataType: string
+		lineageTag: f69a291e-abec-48f7-8210-98519dc40e5c
+		sourceLineageTag: ppd_category_type
+		summarizeBy: none
+		sourceColumn: ppd_category_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column ppd_category_desc
+		dataType: string
+		lineageTag: 5ddc1c98-8c81-437f-8877-277dd0c23163
+		sourceLineageTag: ppd_category_desc
+		summarizeBy: none
+		sourceColumn: ppd_category_desc
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_property = entity
+		mode: directLake
+		source
+			entityName: dim_property
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_uk_housing'
+

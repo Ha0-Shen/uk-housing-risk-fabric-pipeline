@@ -1,0 +1,252 @@
+table fact_property_transactions
+	lineageTag: d6003a9d-4bf7-421f-a602-7c52f364a7cc
+	sourceLineageTag: [dbo].[fact_property_transactions]
+
+	measure 'Total Transactions' = COUNTROWS('fact_property_transactions')
+		formatString: 0
+		lineageTag: a267a8a7-68a8-4691-b27d-2073bccb467f
+
+		changedProperty = Name
+
+		changedProperty = IsHidden
+
+	measure 'Total Sales Value' = SUM('fact_property_transactions'[price])
+		formatString: "£"#,0;-"£"#,0;"£"#,0
+		lineageTag: 34f25738-dbf8-41ba-94a6-a6ee5a54d01a
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Average Price' = AVERAGE('fact_property_transactions'[price])
+		formatString: "£"#,0;-"£"#,0;"£"#,0
+		lineageTag: 094d3dac-d99b-45b1-b0d0-791a8918283b
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Median Price' = MEDIAN('fact_property_transactions'[price])
+		formatString: "£"#,0;-"£"#,0;"£"#,0
+		lineageTag: 7ab64b66-bba9-4602-8541-963ac9f76471
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-GB"}
+
+	measure 'Standard Market Transactions' =
+			
+			CALCULATE(
+			    [Total Transactions],
+			    'fact_property_transactions'[is_standard_market] = TRUE()
+			)
+		formatString: 0
+		lineageTag: 1274500a-9717-4015-bfde-f38c98419694
+
+		changedProperty = Name
+
+	measure 'Median Price PY' =
+			
+			CALCULATE(
+			    [Median Price],
+			    SAMEPERIODLASTYEAR('dim_date'[date])
+			)
+		lineageTag: a72ea1b6-2ecf-4c2a-8b52-b3ce2d6048af
+
+		changedProperty = Name
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YoY Price Change %' =
+			
+			VAR CurrentPrice = [Median Price]
+			VAR PriorYearPrice = [Median Price PY]
+			RETURN
+			IF(
+			    NOT ISBLANK(PriorYearPrice),
+			    DIVIDE(CurrentPrice - PriorYearPrice, PriorYearPrice)
+			)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: 1c9ab5e9-0d46-401d-b61b-96e9f5ee4946
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'High Flood Risk Volume Share %' =
+			
+			VAR HighRiskTxns =
+			    CALCULATE(
+			        [Total Transactions],
+			        'gold_regional_flood_risk'[flood_risk_tier] = "High"
+			    )
+			VAR EnglandCoveredTxns =
+			    CALCULATE(
+			        [Total Transactions],
+			        REMOVEFILTERS('gold_regional_flood_risk'),
+			        'gold_regional_flood_risk'[ea_coverage_status] = "Covered (England)"
+			    )
+			RETURN
+			DIVIDE(HighRiskTxns, EnglandCoveredTxns)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: a8fb3bf8-9db5-4f16-a858-9cf41059c912
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	measure 'Risk Tier Price vs England Median %' =
+			
+			VAR TierMedian = [Median Price]
+			VAR EnglandMedian =
+			    CALCULATE(
+			        [Median Price],
+			        REMOVEFILTERS('gold_regional_flood_risk'),
+			        'gold_regional_flood_risk'[ea_coverage_status] = "Covered (England)"
+			    )
+			RETURN
+			DIVIDE(TierMedian - EnglandMedian, EnglandMedian)
+		formatString: 0.0%;-0.0%;0.0%
+		lineageTag: c5bd6f62-b9e6-4731-99ed-3af2c459d4d8
+
+		changedProperty = Name
+
+		changedProperty = FormatString
+
+	column transaction_id
+		dataType: string
+		isHidden
+		lineageTag: 20d8aa21-8857-4b37-bf0d-edf468754ab1
+		sourceLineageTag: transaction_id
+		summarizeBy: none
+		sourceColumn: transaction_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column date_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 019fa709-4299-4aaa-91f7-dc532a757288
+		sourceLineageTag: date_key
+		summarizeBy: none
+		sourceColumn: date_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column property_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: cedbd057-3c63-46c0-be3e-225dbba73338
+		sourceLineageTag: property_key
+		summarizeBy: none
+		sourceColumn: property_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column location_key
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ac866c85-9a2b-4f48-81c3-444c09bdc6e3
+		sourceLineageTag: location_key
+		summarizeBy: none
+		sourceColumn: location_key
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column county
+		dataType: string
+		lineageTag: 7a299b8b-0280-4605-9dbd-921901c2bb80
+		sourceLineageTag: county
+		summarizeBy: none
+		sourceColumn: county
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column price
+		dataType: int64
+		formatString: 0
+		lineageTag: fc50a108-2532-43b4-ba54-5ac08711a061
+		sourceLineageTag: price
+		summarizeBy: sum
+		sourceColumn: price
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_standard_market
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4ea1619e-e98a-4516-bf47-2341cae34587
+		sourceLineageTag: is_standard_market
+		summarizeBy: none
+		sourceColumn: is_standard_market
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_dq_warning
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 522f36d0-14da-4e0e-9524-1b0c4f3efff8
+		sourceLineageTag: has_dq_warning
+		summarizeBy: none
+		sourceColumn: has_dq_warning
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column _dq_warning_flags
+		dataType: string
+		lineageTag: f0eefbc1-a9c4-4297-ac28-5a6277569ae8
+		sourceLineageTag: _dq_warning_flags
+		summarizeBy: none
+		sourceColumn: _dq_warning_flags
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column _modeled_at
+		dataType: dateTime
+		isHidden
+		formatString: General Date
+		lineageTag: 52bb121b-14fa-4dfb-a4a2-eea81ace5cee
+		sourceLineageTag: _modeled_at
+		summarizeBy: none
+		sourceColumn: _modeled_at
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_property_transactions = entity
+		mode: directLake
+		source
+			entityName: fact_property_transactions
+			schemaName: dbo
+			expressionSource: 'DirectLake - lh_uk_housing'
+
+	changedProperty = IsHidden
+
