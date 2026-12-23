@@ -1,0 +1,58 @@
+Total Transactions =
+COUNTROWS('fact_property_transactions')
+
+Total Sales Value =
+SUM('fact_property_transactions'[price])
+
+Average Price =
+AVERAGE('fact_property_transactions'[price])
+
+Median Price =
+MEDIAN('fact_property_transactions'[price])
+
+Standard Market Transactions =
+CALCULATE(
+    [Total Transactions],
+    'fact_property_transactions'[is_standard_market] = TRUE()
+)
+
+Median Price PY =
+CALCULATE(
+    [Median Price],
+    SAMEPERIODLASTYEAR('dim_date'[date])
+)
+
+YoY Price Change % =
+VAR CurrentPrice = [Median Price]
+VAR PriorYearPrice = [Median Price PY]
+RETURN
+IF(
+    NOT ISBLANK(PriorYearPrice),
+    DIVIDE(CurrentPrice - PriorYearPrice, PriorYearPrice)
+)
+
+High Flood Risk Volume Share % =
+VAR HighRiskTxns =
+    CALCULATE(
+        [Total Transactions],
+        'gold_regional_flood_risk'[flood_risk_tier] = "High"
+    )
+VAR EnglandCoveredTxns =
+    CALCULATE(
+        [Total Transactions],
+        REMOVEFILTERS('gold_regional_flood_risk'),
+        'gold_regional_flood_risk'[ea_coverage_status] = "Covered (England)"
+    )
+RETURN
+DIVIDE(HighRiskTxns, EnglandCoveredTxns)
+
+Risk Tier Price vs England Median % =
+VAR TierMedian = [Median Price]
+VAR EnglandMedian =
+    CALCULATE(
+        [Median Price],
+        REMOVEFILTERS('gold_regional_flood_risk'),
+        'gold_regional_flood_risk'[ea_coverage_status] = "Covered (England)"
+    )
+RETURN
+DIVIDE(TierMedian - EnglandMedian, EnglandMedian)
